@@ -1,4 +1,7 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using FluentValidation;
+using MediatR;
+using Microsoft.Extensions.DependencyInjection;
+using SistemaInteligenteX.Application.Behaviors;
 
 namespace SistemaInteligenteX.Application
 {
@@ -7,7 +10,13 @@ namespace SistemaInteligenteX.Application
         public static IServiceCollection AddApplication(this IServiceCollection services)
         {
             services.AddMediatR(cfg =>
-                cfg.RegisterServicesFromAssembly(typeof(DependencyInjection).Assembly));
+            {
+                cfg.RegisterServicesFromAssembly(typeof(DependencyInjection).Assembly);
+                cfg.AddOpenBehavior(typeof(ValidationBehavior<,>));
+            });
+            
+            services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
+            
             return services;
         }
     }

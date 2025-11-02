@@ -1,6 +1,6 @@
-﻿using CidadaniaInteligenteX.Domain.Common;
+﻿using SistemaInteligenteX.Domain.Common;
 
-namespace CidadaniaInteligenteX.Domain.Entities
+namespace SistemaInteligenteX.Domain.Entities
 {
     public class Cidadao : EntityBase
     {
@@ -10,7 +10,7 @@ namespace CidadaniaInteligenteX.Domain.Entities
         public Endereco Endereco { get; private set; } = default!;
         public List<Documento> Documentos { get; private set; } = new();
 
-        private Cidadao() { } // EF Core requer construtor vazio
+        private Cidadao() { }  
 
         public Cidadao(string nome, string cpf, DateTime dataNascimento, Endereco endereco)
         {
@@ -29,6 +29,24 @@ namespace CidadaniaInteligenteX.Domain.Entities
         public void AtualizarEndereco(Endereco novoEndereco)
         {
             Endereco = novoEndereco;
+            AtualizarData();
+        }
+         
+        public void AtualizarNome(string nome)
+        {
+            Nome = nome;
+            AtualizarData();
+        }
+
+        public void AtualizarCpf(string cpf)
+        {
+            Cpf = cpf;
+            AtualizarData();
+        }
+
+        public void AtualizarDataNascimento(DateTime dataNascimento)
+        {
+            DataNascimento = dataNascimento;
             AtualizarData();
         }
     }

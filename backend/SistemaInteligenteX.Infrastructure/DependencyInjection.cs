@@ -1,11 +1,11 @@
-﻿using CidadaniaInteligenteX.Application.Interfaces;
-using CidadaniaInteligenteX.Infrastructure.Context;
-using CidadaniaInteligenteX.Infrastructure.Repositories;
+﻿using SistemaInteligenteX.Application.Interfaces;
+using SistemaInteligenteX.Infrastructure.Context;
+using SistemaInteligenteX.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace CidadaniaInteligenteX.Infrastructure
+namespace SistemaInteligenteX.Infrastructure
 {
     public static class DependencyInjection
     {

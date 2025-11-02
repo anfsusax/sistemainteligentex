@@ -1,12 +1,10 @@
-﻿using CidadaniaInteligenteX.Application.Common;
-using CidadaniaInteligenteX.Application.DTOs;
-using CidadaniaInteligenteX.Application.Interfaces;
-using CidadaniaInteligenteX.Domain.Entities;
+﻿using SistemaInteligenteX.Application.Common;
+using SistemaInteligenteX.Application.Common.DTOs;
+using SistemaInteligenteX.Application.Interfaces;
+using SistemaInteligenteX.Domain.Entities;
 using MediatR;
-using SistemaInteligenteX.Application.Commands.CadastrarCidadao;
-using SistemaInteligenteX.Domain.Interfaces;
 
-namespace CidadaniaInteligenteX.Application.Commands.CadastrarCidadao
+namespace SistemaInteligenteX.Application.Commands.CadastrarCidadao
 {
     public class CadastrarCidadaoHandler : IRequestHandler<CadastrarCidadaoCommand, Result<CidadaoDto>>
     {
@@ -21,6 +19,12 @@ namespace CidadaniaInteligenteX.Application.Commands.CadastrarCidadao
 
         public async Task<Result<CidadaoDto>> Handle(CadastrarCidadaoCommand request, CancellationToken cancellationToken)
         {
+            var cidadaoExistente = await _cidadaoRepository.GetByCpfAsync(request.Cpf);
+            if (cidadaoExistente != null)
+            {
+                return Result<CidadaoDto>.Fail("Já existe um cidadão cadastrado com este CPF.");
+            }
+
             var endereco = new Endereco(
                 request.Logradouro, request.Numero, request.Bairro,
                 request.Cidade, request.Estado, request.Cep
@@ -37,7 +41,12 @@ namespace CidadaniaInteligenteX.Application.Commands.CadastrarCidadao
                 Nome = cidadao.Nome,
                 Cpf = cidadao.Cpf,
                 DataNascimento = cidadao.DataNascimento,
-                EnderecoCompleto = cidadao.Endereco.ToString()
+                Logradouro = cidadao.Endereco.Logradouro,
+                Numero = cidadao.Endereco.Numero,
+                Bairro = cidadao.Endereco.Bairro,
+                Cidade = cidadao.Endereco.Cidade,
+                Estado = cidadao.Endereco.Estado,
+                Cep = cidadao.Endereco.Cep
             };
 
             return Result<CidadaoDto>.Ok(dto, "Cidadão cadastrado com sucesso!");

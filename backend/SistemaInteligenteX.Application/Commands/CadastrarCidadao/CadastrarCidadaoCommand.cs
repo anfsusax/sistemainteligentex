@@ -1,6 +1,6 @@
 ﻿using MediatR;
-using CidadaniaInteligenteX.Application.Common;
-using CidadaniaInteligenteX.Application.DTOs;
+using SistemaInteligenteX.Application.Common;
+using SistemaInteligenteX.Application.Common.DTOs;
 
 namespace SistemaInteligenteX.Application.Commands.CadastrarCidadao
 {

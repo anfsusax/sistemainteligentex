@@ -1,7 +1,7 @@
-﻿using CidadaniaInteligenteX.Domain.Common;
+﻿using SistemaInteligenteX.Domain.Common;
 using SistemaInteligenteX.Domain.Enums;
 
-namespace CidadaniaInteligenteX.Domain.Entities
+namespace SistemaInteligenteX.Domain.Entities
 {
     public class Documento : EntityBase
     {

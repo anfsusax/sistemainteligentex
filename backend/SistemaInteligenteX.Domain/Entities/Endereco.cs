@@ -1,4 +1,4 @@
-﻿namespace CidadaniaInteligenteX.Domain.Entities
+﻿namespace SistemaInteligenteX.Domain.Entities
 {
     public class Endereco
     {

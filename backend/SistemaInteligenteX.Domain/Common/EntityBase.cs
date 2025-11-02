@@ -1,4 +1,4 @@
-﻿namespace CidadaniaInteligenteX.Domain.Common
+﻿namespace SistemaInteligenteX.Domain.Common
 {
     public abstract class EntityBase
     {

@@ -1,6 +1,6 @@
-﻿using CidadaniaInteligenteX.Domain.Common;
+﻿using SistemaInteligenteX.Domain.Common;
 
-namespace CidadaniaInteligenteX.Domain.Entities
+namespace SistemaInteligenteX.Domain.Entities
 {
     public class Requerimento : EntityBase
     {

@@ -1,4 +1,4 @@
-﻿namespace CidadaniaInteligenteX.Application.Interfaces
+﻿namespace SistemaInteligenteX.Application.Interfaces
 {
     public interface IUnitOfWork
     {

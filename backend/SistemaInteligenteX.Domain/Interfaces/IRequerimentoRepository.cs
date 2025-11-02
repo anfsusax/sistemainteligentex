@@ -1,4 +1,4 @@
-﻿using CidadaniaInteligenteX.Domain.Entities;
+﻿using SistemaInteligenteX.Domain.Entities;
 
 namespace SistemaInteligenteX.Domain.Interfaces
 {

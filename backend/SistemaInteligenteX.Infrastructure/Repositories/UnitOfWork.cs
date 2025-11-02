@@ -1,7 +1,7 @@
-﻿using CidadaniaInteligenteX.Application.Interfaces;
-using CidadaniaInteligenteX.Infrastructure.Context;
+﻿using SistemaInteligenteX.Application.Interfaces;
+using SistemaInteligenteX.Infrastructure.Context;
 
-namespace CidadaniaInteligenteX.Infrastructure.Repositories
+namespace SistemaInteligenteX.Infrastructure.Repositories
 {
     public class UnitOfWork : IUnitOfWork
     {
