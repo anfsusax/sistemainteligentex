@@ -1,0 +1,124 @@
+// Botões
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $border-radius;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: $transition;
+  text-align: center;
+  text-decoration: none;
+  border: 2px solid transparent;
+  
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+  }
+  
+  &:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+  
+  // Variantes de botão
+  &-primary {
+    @include button-variant($primary-color);
+  }
+  
+  &-outline-primary {
+    @include button-variant(transparent, $primary-color);
+    
+    &:hover:not(:disabled) {
+      background-color: $primary-color;
+      color: white;
+    }
+  }
+  
+  // Tamanhos
+  &-sm {
+    padding: $spacing-xs $spacing-sm;
+    font-size: 0.875rem;
+  }
+  
+  &-lg {
+    padding: $spacing-md $spacing-lg;
+    font-size: 1.125rem;
+  }
+}
+
+// Cards
+.card {
+  background: $white;
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-sm;
+  margin-bottom: $spacing-md;
+  overflow: hidden;
+  transition: $transition;
+  
+  &:hover {
+    box-shadow: $shadow-md;
+  }
+  
+  &-header {
+    padding: $spacing-md;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+  
+  &-body {
+    padding: $spacing-md;
+  }
+  
+  &-footer {
+    padding: $spacing-md;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+  }
+}
+
+// Listas
+.list {
+  &-unstyled {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+  }
+  
+  &-item {
+    margin-bottom: $spacing-sm;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// Utilidades
+.text {
+  &-center { text-align: center; }
+  &-left { text-align: left; }
+  &-right { text-align: right; }
+  
+  &-muted { color: $gray; }
+  &-primary { color: $primary-color; }
+}
+
+// Espaçamentos
+@for $i from 1 through 5 {
+  .m-#{$i} { margin: $spacing-unit * $i; }
+  .mt-#{$i} { margin-top: $spacing-unit * $i; }
+  .mr-#{$i} { margin-right: $spacing-unit * $i; }
+  .mb-#{$i} { margin-bottom: $spacing-unit * $i; }
+  .ml-#{$i} { margin-left: $spacing-unit * $i; }
+  .mx-#{$i} { margin-left: $spacing-unit * $i; margin-right: $spacing-unit * $i; }
+  .my-#{$i} { margin-top: $spacing-unit * $i; margin-bottom: $spacing-unit * $i; }
+  
+  .p-#{$i} { padding: $spacing-unit * $i; }
+  .pt-#{$i} { padding-top: $spacing-unit * $i; }
+  .pr-#{$i} { padding-right: $spacing-unit * $i; }
+  .pb-#{$i} { padding-bottom: $spacing-unit * $i; }
+  .pl-#{$i} { padding-left: $spacing-unit * $i; }
+  .px-#{$i} { padding-left: $spacing-unit * $i; padding-right: $spacing-unit * $i; }
+  .py-#{$i} { padding-top: $spacing-unit * $i; padding-bottom: $spacing-unit * $i; }
+}

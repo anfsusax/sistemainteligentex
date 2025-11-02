@@ -1,0 +1,30 @@
+// Cores
+$primary-color: #3498db;
+$primary-hover: #2980b9;
+$text-color: #333;
+$light-gray: #f5f5f5;
+$white: #ffffff;
+$gray: #95a5a6;
+
+// Tipografia
+$font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+$line-height: 1.6;
+
+// Espaçamentos
+$spacing-unit: 1rem;
+$spacing-xs: $spacing-unit * 0.25; // 4px
+$spacing-sm: $spacing-unit * 0.5;  // 8px
+$spacing-md: $spacing-unit;        // 16px
+$spacing-lg: $spacing-unit * 1.5;  // 24px
+$spacing-xl: $spacing-unit * 2;    // 32px
+
+// Bordas
+$border-radius: 4px;
+$border-radius-lg: 8px;
+
+// Sombras
+$shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+$shadow-md: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+// Transições
+$transition: all 0.3s ease;

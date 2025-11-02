@@ -1,0 +1,50 @@
+// Mixin para flexbox
+@mixin flex($direction: row, $justify: flex-start, $align: stretch, $wrap: nowrap) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  flex-wrap: $wrap;
+}
+
+// Mixin para centralizar elementos
+@mixin center($position: both) {
+  position: absolute;
+  
+  @if $position == 'vertical' {
+    top: 50%;
+    transform: translateY(-50%);
+  } @else if $position == 'horizontal' {
+    left: 50%;
+    transform: translateX(-50%);
+  } @else {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+// Mixin para texto truncado
+@mixin text-truncate() {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// Mixin para botões
+@mixin button-variant($background, $color: white, $hover-background: darken($background, 10%)) {
+  background-color: $background;
+  color: $color;
+  border: 2px solid $background;
+  
+  &:hover:not(:disabled) {
+    background-color: $hover-background;
+    border-color: $hover-background;
+  }
+  
+  &:disabled {
+    background-color: $gray;
+    border-color: $gray;
+    cursor: not-allowed;
+  }
+}
