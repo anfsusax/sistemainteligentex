@@ -28,7 +28,7 @@ namespace CidadaniaInteligenteX.Application.Commands.CadastrarCidadao
 
             var cidadao = new Cidadao(request.Nome, request.Cpf, request.DataNascimento, endereco);
 
-            await _cidadaoRepository.AdicionarAsync(cidadao);
+            await _cidadaoRepository.AddAsync(cidadao);
             await _uow.CommitAsync();
 
             var dto = new CidadaoDto

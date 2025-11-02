@@ -1,5 +1,10 @@
-bin/ 
-obj/ 
-node_modules/ 
-.vs/ 
-appsettings.*.json 
+bin/
+obj/
+.vs/
+*.user
+*.db
+*.sqlite
+.env
+appsettings.Development.json
+appsettings.Local.json
+Migrations/

@@ -1,7 +1,7 @@
-﻿using CidadaniaInteligenteX.Domain.Entities;
+﻿using CidadaniaInteligenteX.Application.Interfaces;
+using CidadaniaInteligenteX.Domain.Entities;
 using CidadaniaInteligenteX.Infrastructure.Context;
 using Microsoft.EntityFrameworkCore;
-using SistemaInteligenteX.Domain.Interfaces;
 
 namespace CidadaniaInteligenteX.Infrastructure.Repositories
 {
@@ -14,36 +14,20 @@ namespace CidadaniaInteligenteX.Infrastructure.Repositories
             _context = context;
         }
 
-        public async Task AdicionarAsync(Cidadao cidadao)
+        public async Task AddAsync(Cidadao cidadao)
         {
             await _context.Cidadaos.AddAsync(cidadao);
+            await _context.SaveChangesAsync();
         }
 
-        public Task AtualizarAsync(Cidadao cidadao)
+        public async Task<Cidadao?> GetByCpfAsync(string cpf)
         {
-            throw new NotImplementedException();
+            return await _context.Cidadaos.FirstOrDefaultAsync(c => c.Cpf == cpf);
         }
 
-        public async Task<Cidadao?> ObterPorCpfAsync(string cpf)
+        public async Task<Cidadao?> ObterPorIdAsync(Guid id)
         {
-            return await _context.Cidadaos
-                .Include(c => c.Endereco)
-                .FirstOrDefaultAsync(c => c.Cpf == cpf);
-        }
-
-        public Task<Cidadao?> ObterPorIdAsync(Guid id)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<IEnumerable<Cidadao>> ObterTodosAsync()
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task RemoverAsync(Guid id)
-        {
-            throw new NotImplementedException();
+            return await _context.Cidadaos.FirstOrDefaultAsync(c => c.Id == id);
         }
     }
 }

@@ -4,7 +4,6 @@ using CidadaniaInteligenteX.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using SistemaInteligenteX.Domain.Interfaces;
 
 namespace CidadaniaInteligenteX.Infrastructure
 {
@@ -18,6 +17,7 @@ namespace CidadaniaInteligenteX.Infrastructure
                 options.UseNpgsql(connectionString));
 
             services.AddScoped<ICidadaoRepository, CidadaoRepository>();
+
             services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             return services;

@@ -16,6 +16,8 @@ namespace CidadaniaInteligenteX.Infrastructure.Context
         {
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
             base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<Cidadao>().OwnsOne(c => c.Endereco);
         }
     }
 }
